@@ -6,6 +6,7 @@ using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewModdingAPI.Utilities;
 using StardewValley;
+using StardewValley.Characters;
 using StardewValley.ItemTypeDefinitions;
 using StardewValley.Menus;
 using StardewValley.Objects;
@@ -41,6 +42,10 @@ internal class ShowItemHoverInformation : IDisposable
   private readonly List<CmfDonationProvider> _cmfProviders = new();
 
   private (Texture2D texture, Rectangle sourceRect)? _ubIconOverride;
+
+  private (Texture2D texture, Rectangle sourceRect)? _raccoonIcon;
+  private Bundle? _raccoonBundle;
+  private int _raccoonBundleTimesFed = -1;
 
   private static readonly Rectangle CollectionsTabSourceRect = new(640, 80, 16, 17);
   private static readonly Rectangle ShippingBinBaseRect = new(526, 218, 30, 22);
@@ -104,6 +109,38 @@ internal class ShowItemHoverInformation : IDisposable
   private void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e)
   {
     ClearCmfProviders();
+    // The raccoon bundle depends on the save's unique ID, so don't carry it across saves
+    _raccoonBundle = null;
+  }
+
+  private bool IsNeededForRaccoon(Item item)
+  {
+    if (!ShowRaccoonRequestButton.IsRaccoonRequestActive())
+    {
+      return false;
+    }
+
+    // Raccoon.GetBundle() allocates a new Bundle each call; it only changes when the raccoon is fed
+    int timesFed = Game1.netWorldState.Value.TimesFedRaccoons;
+    if (_raccoonBundle == null || _raccoonBundleTimesFed != timesFed)
+    {
+      _raccoonBundle = Raccoon.GetBundle();
+      _raccoonBundleTimesFed = timesFed;
+    }
+
+    return _raccoonBundle.GetBundleIngredientDescriptionIndexForItem(item) >= 0;
+  }
+
+  private (Texture2D texture, Rectangle sourceRect) GetRaccoonIcon()
+  {
+    if (_raccoonIcon is { } icon)
+    {
+      return icon;
+    }
+
+    Texture2D texture = AssetHelper.TryLoadTexture(_helper, "assets/raccoonIcon.png");
+    _raccoonIcon = (texture, new Rectangle(0, 0, texture.Width, texture.Height));
+    return _raccoonIcon.Value;
   }
 
   private void OnAssetsInvalidated(object? sender, AssetsInvalidatedEventArgs e)
@@ -303,6 +340,9 @@ internal class ShowItemHoverInformation : IDisposable
         }
       }
 
+      bool neededForRaccoon =
+        showBundle && hoveredObject != null && IsNeededForRaccoon(hoveredObject);
+
       bool hasPriceRows =
         itemPrice > 0
         || stackPrice > 0
@@ -323,6 +363,14 @@ internal class ShowItemHoverInformation : IDisposable
       if (!string.IsNullOrEmpty(requiredBundleName))
       {
         bundleHeaderWidth = 36 + (int)Game1.smallFont.MeasureString(requiredBundleName).X;
+      }
+
+      if (neededForRaccoon)
+      {
+        bundleHeaderWidth = Math.Max(
+          bundleHeaderWidth,
+          36 + (int)Game1.smallFont.MeasureString(I18n.RaccoonRequests()).X
+        );
       }
 
       if (hasPriceRows)
@@ -370,7 +418,7 @@ internal class ShowItemHoverInformation : IDisposable
           windowHeight += 32;
         }
 
-        if (!string.IsNullOrEmpty(requiredBundleName))
+        if (!string.IsNullOrEmpty(requiredBundleName) || neededForRaccoon)
         {
           windowHeight += 4;
           drawPositionOffset.Y += 4;
@@ -655,6 +703,32 @@ internal class ShowItemHoverInformation : IDisposable
         }
 
         _ubIconOverride = null;
+      }
+
+      if (neededForRaccoon)
+      {
+        // Stack above the community bundle banner when both apply
+        float stackOffset = string.IsNullOrEmpty(requiredBundleName) ? 0 : 40;
+        Vector2 raccoonPos = hasPriceRows
+          ? windowPos + new Vector2(-7, -17 - stackOffset)
+          : new Vector2(
+            vanillaTooltip.Left + 6,
+            vanillaTooltip.Top
+              - 17
+              - stackOffset
+              - informantDecoratorHeight
+              + (informantDecoratorHeight > 0 ? 10 : 0)
+          );
+        DrawBundleBanner(
+          spriteBatch,
+          I18n.RaccoonRequests(),
+          -1,
+          raccoonPos,
+          hasPriceRows ? windowWidth : vanillaTooltip.Width,
+          Color.DarkSlateGray,
+          GetRaccoonIcon(),
+          showOverlay: false
+        );
       }
 
       if (notShippedYet)
@@ -1019,7 +1093,8 @@ internal class ShowItemHoverInformation : IDisposable
     Vector2 position,
     int windowWidth,
     Color? color = null,
-    (Texture2D texture, Rectangle sourceRect)? iconOverride = null
+    (Texture2D texture, Rectangle sourceRect)? iconOverride = null,
+    bool showOverlay = true
   )
   {
     Color drawColor = color ?? Color.Crimson;
@@ -1083,7 +1158,14 @@ internal class ShowItemHoverInformation : IDisposable
       int overlayW,
         overlayH;
 
-      if (iconOverride == null)
+      if (!showOverlay)
+      {
+        // Icon already identifies the source (e.g. Raccoon) - no corner badge
+        overlayW = 0;
+        overlayH = 0;
+        overlayRect = Rectangle.Empty;
+      }
+      else if (iconOverride == null)
       {
         // CC bundle - use community center icon from cursors
         overlayW = 13;
