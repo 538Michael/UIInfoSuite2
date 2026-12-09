@@ -122,7 +122,10 @@ internal class ShowRaccoonRequestButton : IDisposable
       return;
     }
 
-    if (!_button.containsPoint(Game1.getMouseX(), Game1.getMouseY()) || !page.readyToClose())
+    // ButtonPressed runs outside UI mode, so convert to the UI-scaled space the bounds live in
+    int mouseX = (int)Utility.ModifyCoordinateForUIScale(Game1.getMouseX());
+    int mouseY = (int)Utility.ModifyCoordinateForUIScale(Game1.getMouseY());
+    if (!_button.containsPoint(mouseX, mouseY) || !page.readyToClose())
     {
       return;
     }
