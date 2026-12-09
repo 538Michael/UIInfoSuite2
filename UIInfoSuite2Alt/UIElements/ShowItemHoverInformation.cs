@@ -51,6 +51,7 @@ internal class ShowItemHoverInformation : IDisposable
     _helper = helper;
 
     _donationIcons.AddProvider(_museumProvider);
+    _donationIcons.AddProvider(new FieldOfficeDonationProvider());
     _donationIcons.AddProvider(new AquariumDonationProvider(helper));
     _donationIcons.AddProvider(new SunberryMuseumDonationProvider(helper));
   }
