@@ -207,6 +207,7 @@ internal class ModOptionsPageHandler : IDisposable
     var showCalendarAndBillboardOnGameMenuButton = new ShowCalendarAndBillboardOnGameMenuButton(
       helper
     );
+    var showRaccoonRequestButton = new ShowRaccoonRequestButton(helper);
     var showScarecrowAndSprinklerRange = new ShowItemEffectRanges(helper);
     var experienceBar = new ExperienceBar(helper);
     var showItemHoverInformation = new ShowItemHoverInformation(helper);
@@ -242,6 +243,7 @@ internal class ModOptionsPageHandler : IDisposable
       showAccurateHearts,
       showWhenAnimalNeedsPet,
       showCalendarAndBillboardOnGameMenuButton,
+      showRaccoonRequestButton,
       showScarecrowAndSprinklerRange,
       showItemHoverInformation,
       shopHarvestPrices,
@@ -1198,6 +1200,15 @@ internal class ModOptionsPageHandler : IDisposable
         showCalendarAndBillboardOnGameMenuButton.ToggleOption,
         () => config.DisplayCalendarAndBillboard,
         Set(v => config.DisplayCalendarAndBillboard = v)
+      )
+    );
+    _currentTarget.Add(
+      new ModOptionsCheckbox(
+        _helper.SafeGetString(nameof(config.ShowRaccoonRequests)),
+        whichOption++,
+        showRaccoonRequestButton.ToggleOption,
+        () => config.ShowRaccoonRequests,
+        Set(v => config.ShowRaccoonRequests = v)
       )
     );
 

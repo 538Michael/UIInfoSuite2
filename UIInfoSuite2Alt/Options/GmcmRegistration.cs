@@ -771,6 +771,11 @@ public partial class ModEntry
       () => ModConfig.DisplayCalendarAndBillboard,
       v => ModConfig.DisplayCalendarAndBillboard = v
     );
+    AddBool(
+      nameof(ModConfig.ShowRaccoonRequests),
+      () => ModConfig.ShowRaccoonRequests,
+      v => ModConfig.ShowRaccoonRequests = v
+    );
 
     // =====================
     // Icon Order page

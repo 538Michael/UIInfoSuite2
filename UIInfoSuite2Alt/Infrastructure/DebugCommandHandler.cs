@@ -388,7 +388,10 @@ internal static class DebugCommandHandler
         "ShowGrangePrize",
       ]
     ),
-    ("NPC and Social", ["ShowMailboxCount", "ShowHeartFills", "DisplayCalendarAndBillboard"]),
+    (
+      "NPC and Social",
+      ["ShowMailboxCount", "ShowHeartFills", "DisplayCalendarAndBillboard", "ShowRaccoonRequests"]
+    ),
     ("Icon Order", ["IconOrder"]),
   ];
 

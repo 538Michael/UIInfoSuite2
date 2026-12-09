@@ -108,6 +108,7 @@ public class ModConfig
   public bool ShowHarvestPricesInShop { get; set; } = true;
   public bool ShowMailboxCount { get; set; } = true;
   public bool DisplayCalendarAndBillboard { get; set; } = true;
+  public bool ShowRaccoonRequests { get; set; } = true;
   public bool ShowWhenNewRecipesAreAvailable { get; set; } = true;
   public bool ShowRecipeItemIcon { get; set; } = true;
   public bool ShowToolUpgradeStatus { get; set; } = true;

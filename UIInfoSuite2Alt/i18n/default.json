@@ -242,6 +242,7 @@
   //Settings - Tabs info
   "ShowMailboxCount": "Show mailbox mail count",
   "DisplayCalendarAndBillboard": "Show calendar/billboard button",
+  "ShowRaccoonRequests": "Show Raccoon's Requests button",
   "ShowHeartFills": "Show heart fills",
   //Settings - Show icons
   "ShowBirthdayIcon": "Show Birthday icon",
@@ -325,6 +326,7 @@
   "IconOrder.Bookseller": "Bookseller",
   "IconOrder.CustomIcons": "Custom Icons",
   //Others
+  "RaccoonRequests": "Raccoon's Requests",
   "LevelUp": "Level Up",
   "TrackOnMap": "Track on map",
   //Launcher Drawer integration
