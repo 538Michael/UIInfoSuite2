@@ -77,12 +77,14 @@ internal class ShowRaccoonRequestButton : IDisposable
 
     _button ??= new ClickableTextureComponent(
       "",
-      new Rectangle(x, y, 64, 64),
+      new Rectangle(x, y, 56, 52),
       "",
       I18n.RaccoonRequests(),
       _icon,
-      new Rectangle(0, 0, _icon.Width, _icon.Height),
-      1f
+      // shortcut: crop assumes the PNG's 4px transparent padding, update if the icon art changes
+      new Rectangle(4, 4, 52, 48),
+      // Scale the 52x48 frame up to the 56x52 size of the vanilla inventory buttons
+      56f / 52f
     );
     _button.bounds.X = x;
     _button.bounds.Y = y;
