@@ -414,6 +414,11 @@ public partial class ModEntry
       v => ModConfig.ShowQuestLastDayReminder = v
     );
     AddBool(
+      nameof(ModConfig.ShowSpecialOrderProgress),
+      () => ModConfig.ShowSpecialOrderProgress,
+      v => ModConfig.ShowSpecialOrderProgress = v
+    );
+    AddBool(
       nameof(ModConfig.ShowWeddingReminder),
       () => ModConfig.ShowWeddingReminder,
       v => ModConfig.ShowWeddingReminder = v

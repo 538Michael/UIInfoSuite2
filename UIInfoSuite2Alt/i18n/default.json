@@ -276,6 +276,7 @@
   "ShowSeasonalBerryHazelnut": "Show hazelnuts on trees",
   "ShowQuestCount": "Show quest counter",
   "ShowQuestLastDayReminder": "Show quest last-day reminder",
+  "ShowSpecialOrderProgress": "Show special order progress (x/y)",
   "QuestLastDayTooltipHeader": "Final Day Quest(s):",
   "ShowWeddingReminder": "Show wedding reminder",
   "WeddingTomorrow": "= Your wedding with {{name}} is tomorrow! =\n\nChange into your wedding outfit before bed.\nThe ceremony starts the moment you wake up.",

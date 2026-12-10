@@ -320,6 +320,7 @@ internal static class DebugCommandHandler
         "ShowSeasonalBerryHazelnut",
         "ShowQuestCount",
         "ShowQuestLastDayReminder",
+        "ShowSpecialOrderProgress",
         "ShowWeddingReminder",
         "ShowGoldenWalnutCount",
         "ShowGoldenWalnutAnywhere",

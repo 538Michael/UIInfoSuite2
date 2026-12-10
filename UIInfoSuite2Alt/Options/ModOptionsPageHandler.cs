@@ -225,6 +225,7 @@ internal class ModOptionsPageHandler : IDisposable
     var showSeasonalBerry = new ShowSeasonalBerry(helper);
     var showQuestCount = new ShowQuestCount(helper);
     var showQuestLastDayReminder = new ShowQuestLastDayReminder(helper);
+    var showSpecialOrderProgress = new ShowSpecialOrderProgress(helper);
     var showWeddingReminderIcon = new ShowWeddingReminderIcon(helper);
     var showGoldenWalnutCount = new ShowGoldenWalnutCount(helper);
     var showFestivalIcon = new ShowFestivalIcon(helper);
@@ -259,6 +260,7 @@ internal class ModOptionsPageHandler : IDisposable
       showSeasonalBerry,
       showQuestCount,
       showQuestLastDayReminder,
+      showSpecialOrderProgress,
       showWeddingReminderIcon,
       showGoldenWalnutCount,
       showBuffTimers,
@@ -615,6 +617,15 @@ internal class ModOptionsPageHandler : IDisposable
         showQuestLastDayReminder.ToggleOption,
         () => config.ShowQuestLastDayReminder,
         Set(v => config.ShowQuestLastDayReminder = v)
+      )
+    );
+    _currentTarget.Add(
+      new ModOptionsCheckbox(
+        _helper.SafeGetString(nameof(config.ShowSpecialOrderProgress)),
+        whichOption++,
+        showSpecialOrderProgress.ToggleOption,
+        () => config.ShowSpecialOrderProgress,
+        Set(v => config.ShowSpecialOrderProgress = v)
       )
     );
     _currentTarget.Add(
