@@ -8,6 +8,7 @@ using StardewModdingAPI.Events;
 using StardewModdingAPI.Utilities;
 using StardewValley;
 using StardewValley.Buildings;
+using StardewValley.Locations;
 using StardewValley.Menus;
 using UIInfoSuite2Alt.Compatibility;
 using UIInfoSuite2Alt.Infrastructure;
@@ -244,6 +245,7 @@ internal class ShowRobinBuildingStatusIcon : IDisposable
     UpdateFlexibleProjects();
 
     bool flexibleBuildings = _flexibleProjects.Value.Any(project => project.Kind != "Community");
+    bool flexibleCommunity = _flexibleProjects.Value.Any(project => project.Kind == "Community");
 
     foreach (BuilderStatus builder in _builders)
     {
@@ -253,7 +255,7 @@ internal class ShowRobinBuildingStatusIcon : IDisposable
         continue;
       }
 
-      if (GetBuilderMessage(builder, out builder.HoverText))
+      if (GetBuilderMessage(builder, flexibleCommunity, out builder.HoverText))
       {
         builder.InProgress = true;
         ResolveIconSheet(builder);
@@ -312,15 +314,22 @@ internal class ShowRobinBuildingStatusIcon : IDisposable
     return robinTexture;
   }
 
-  private static bool GetBuilderMessage(BuilderStatus builder, out string hoverText)
+  /// <summary>One line per job the builder has, since Robin can overlap them (e.g. community upgrade + a building).</summary>
+  /// <param name="hasFlexibleCommunity">Flexible Upgrades already draws its own icon for the community upgrade.</param>
+  private static bool GetBuilderMessage(
+    BuilderStatus builder,
+    bool hasFlexibleCommunity,
+    out string hoverText
+  )
   {
+    var lines = new List<string>();
+
     if (builder.IsRobin)
     {
       int remainingDays = Game1.player.daysUntilHouseUpgrade.Value;
       if (remainingDays > 0)
       {
-        hoverText = string.Format(I18n.RobinHouseUpgradeStatus(), remainingDays);
-        return true;
+        lines.Add(string.Format(I18n.RobinHouseUpgradeStatus(), remainingDays));
       }
     }
 
@@ -328,12 +337,23 @@ internal class ShowRobinBuildingStatusIcon : IDisposable
     if (building is not null)
     {
       int days = Math.Max(building.daysOfConstructionLeft.Value, building.daysUntilUpgrade.Value);
-      hoverText = string.Format(builder.BuildingStatusText(), days);
-      return true;
+      lines.Add(string.Format(builder.BuildingStatusText(), days));
     }
 
-    hoverText = string.Empty;
-    return false;
+    if (
+      builder.IsRobin
+      && !hasFlexibleCommunity
+      && Game1.getLocationFromName("Town") is Town town
+      && town.daysUntilCommunityUpgrade.Value > 0
+    )
+    {
+      lines.Add(
+        string.Format(I18n.RobinCommunityUpgradeStatus(), town.daysUntilCommunityUpgrade.Value)
+      );
+    }
+
+    hoverText = string.Join("\n", lines);
+    return lines.Count > 0;
   }
 
   private void ResolveIconSheet(BuilderStatus builder)
