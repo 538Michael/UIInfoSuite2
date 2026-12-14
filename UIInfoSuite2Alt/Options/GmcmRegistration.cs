@@ -419,6 +419,11 @@ public partial class ModEntry
       v => ModConfig.ShowSpecialOrderProgress = v
     );
     AddBool(
+      nameof(ModConfig.ShowMonsterSlayerProgress),
+      () => ModConfig.ShowMonsterSlayerProgress,
+      v => ModConfig.ShowMonsterSlayerProgress = v
+    );
+    AddBool(
       nameof(ModConfig.ShowWeddingReminder),
       () => ModConfig.ShowWeddingReminder,
       v => ModConfig.ShowWeddingReminder = v

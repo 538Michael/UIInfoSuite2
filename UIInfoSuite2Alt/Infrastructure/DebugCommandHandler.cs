@@ -321,6 +321,7 @@ internal static class DebugCommandHandler
         "ShowQuestCount",
         "ShowQuestLastDayReminder",
         "ShowSpecialOrderProgress",
+        "ShowMonsterSlayerProgress",
         "ShowWeddingReminder",
         "ShowGoldenWalnutCount",
         "ShowGoldenWalnutAnywhere",

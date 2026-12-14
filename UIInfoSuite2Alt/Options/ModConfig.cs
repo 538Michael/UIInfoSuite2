@@ -131,6 +131,7 @@ public class ModConfig
   public bool ShowQuestCount { get; set; } = true;
   public bool ShowQuestLastDayReminder { get; set; } = true;
   public bool ShowSpecialOrderProgress { get; set; } = true;
+  public bool ShowMonsterSlayerProgress { get; set; } = true;
   public bool ShowWeddingReminder { get; set; } = true;
   public bool ShowGoldenWalnutCount { get; set; } = true;
   public bool ShowGoldenWalnutAnywhere { get; set; } = false;

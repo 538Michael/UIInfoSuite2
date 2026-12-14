@@ -6,7 +6,6 @@ using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.ItemTypeDefinitions;
-using StardewValley.Menus;
 using StardewValley.SpecialOrders;
 using StardewValley.SpecialOrders.Objectives;
 using UIInfoSuite2Alt.Infrastructure.Extensions;
@@ -19,8 +18,6 @@ namespace UIInfoSuite2Alt.UIElements;
 /// </summary>
 internal class ShowSpecialOrderProgress : IDisposable
 {
-  private const int PingDurationMs = 3000;
-
   private readonly IModHelper _helper;
   private readonly Dictionary<OrderObjective, int> _lastCounts = new();
 
@@ -81,35 +78,8 @@ internal class ShowSpecialOrderProgress : IDisposable
 
   private void Ping(SpecialOrder order, OrderObjective objective)
   {
-    DayTimeMoneyBox? box = Game1.dayTimeMoneyBox;
-    if (box == null)
-    {
-      return;
-    }
-
-    try
-    {
-      (Texture2D texture, Rectangle sourceRect) = GetIcon(order);
-      int max = objective.GetMaxCount();
-      int count = objective.GetCount();
-
-      _helper.Reflection.GetField<Texture2D>(box, "questPingTexture").SetValue(texture);
-      _helper.Reflection.GetField<Rectangle>(box, "questPingSourceRect").SetValue(sourceRect);
-      // Vanilla leaves the text off once the quest is complete
-      _helper
-        .Reflection.GetField<string?>(box, "questPingString")
-        .SetValue(count < max ? $"{count}/{max}" : null);
-      _helper.Reflection.GetField<int>(box, "questNotificationTimer").SetValue(PingDurationMs);
-    }
-    catch (Exception ex)
-    {
-      // Private vanilla fields; a game update could rename them. Stop instead of logging every ping.
-      ModEntry.MonitorObject.Log(
-        $"ShowSpecialOrderProgress: could not set quest ping, disabling ({ex.Message})",
-        LogLevel.Warn
-      );
-      ToggleOption(false);
-    }
+    (Texture2D texture, Rectangle sourceRect) = GetIcon(order);
+    QuestPingBox.Show(_helper, texture, sourceRect, objective.GetCount(), objective.GetMaxCount());
   }
 
   private static (Texture2D texture, Rectangle sourceRect) GetIcon(SpecialOrder order)
