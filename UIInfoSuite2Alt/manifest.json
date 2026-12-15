@@ -9,7 +9,8 @@
   "Dependencies": [
     { "UniqueID": "spacechase0.GenericModConfigMenu", "IsRequired": false },
     { "UniqueID": "Pathoschild.ContentPatcher", "IsRequired": false },
-    { "UniqueID": "spacechase0.SpaceCore", "IsRequired": false }
+    { "UniqueID": "spacechase0.SpaceCore", "IsRequired": false },
+    { "UniqueID": "palmhacker13.UltraSmooth", "IsRequired": false }
   ],
   "UpdateKeys": ["Nexus:43127", "GitHub:dazuki/UIInfoSuite2Alt"]
 }
