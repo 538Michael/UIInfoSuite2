@@ -202,6 +202,7 @@ public partial class ModEntry : Mod
     helper.Events.GameLoop.DayStarted += OnDayStarted;
     helper.Events.GameLoop.GameLaunched += OnGameLaunched;
     helper.Events.Display.RenderedHud += OnRenderedHud;
+    QuestPingBox.Init(helper);
 
     if (AndroidHud.IsAndroid)
     {
@@ -414,6 +415,7 @@ public partial class ModEntry : Mod
     IconHandler.Handler.ExtraXOffset = LauncherDrawerHelper.ShouldShiftIcons ? -clearance : 0;
 
     IconHandler.Handler.DrawQueuedIcons(e.SpriteBatch);
+    QuestPingBox.Draw(e.SpriteBatch);
 
     if (
       ModConfig.ShowHideTreesBanner

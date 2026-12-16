@@ -40,6 +40,11 @@ public sealed class IconHandler
 
   public static IconHandler Handler { get; } = new();
 
+  private readonly PerScreen<int> _iconsBottomY = new(() => 0);
+
+  /// <summary>Bottom edge (px) of the icons drawn last frame, or 0 when none were drawn.</summary>
+  public int IconsBottomY => _iconsBottomY.Value;
+
   public bool IsQuestLogPermanent { get; set; } = false;
 
   /// <summary>When true, a quest count number is drawn by the journal icon, requiring extra clearance.</summary>
@@ -83,6 +88,7 @@ public sealed class IconHandler
   public void DrawQueuedIcons(SpriteBatch batch)
   {
     List<QueuedIcon> icons = _queuedIcons.Value;
+    _iconsBottomY.Value = 0;
     if (icons.Count == 0)
     {
       return;
@@ -165,6 +171,7 @@ public sealed class IconHandler
         ? new Point(xBase - IconGap * row, yPos + IconGap * col)
         : new Point(xBase - IconGap * col, yPos + IconGap * row);
       sorted[i].Draw(batch, pos);
+      _iconsBottomY.Value = Math.Max(_iconsBottomY.Value, pos.Y + IconGap);
     }
 
     if (scaled)
