@@ -327,6 +327,9 @@
   "IconOrder.CustomIcons": "Custom Icons",
   //Others
   "RaccoonRequests": "Raccoon's Requests",
+  "ShowRaccoonRequestIcon": "Show icon when Mr. Raccoon has a new request",
+  "RaccoonNewRequest": "Mr. Raccoon has a new request!",
+  "IconOrder.RaccoonRequest": "Raccoon Request",
   "LevelUp": "Level Up",
   "TrackOnMap": "Track on map",
   //Launcher Drawer integration

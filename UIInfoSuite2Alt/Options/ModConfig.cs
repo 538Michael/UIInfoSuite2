@@ -109,6 +109,7 @@ public class ModConfig
   public bool ShowMailboxCount { get; set; } = true;
   public bool DisplayCalendarAndBillboard { get; set; } = true;
   public bool ShowRaccoonRequests { get; set; } = true;
+  public bool ShowRaccoonRequestIcon { get; set; } = true;
   public bool ShowWhenNewRecipesAreAvailable { get; set; } = true;
   public bool ShowRecipeItemIcon { get; set; } = true;
   public bool ShowToolUpgradeStatus { get; set; } = true;
@@ -163,5 +164,6 @@ public class ModConfig
       ["TravelingMerchant"] = 9,
       ["Bookseller"] = 10,
       ["CustomIcons"] = 11,
+      ["RaccoonRequest"] = 12,
     };
 }

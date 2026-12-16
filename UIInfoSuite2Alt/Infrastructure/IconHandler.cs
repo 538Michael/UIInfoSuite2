@@ -24,6 +24,7 @@ public sealed class IconHandler
     "SeasonalBerry",
     "TravelingMerchant",
     "Bookseller",
+    "RaccoonRequest",
     "CustomIcons",
   ];
 

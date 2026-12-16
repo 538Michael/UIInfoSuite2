@@ -390,7 +390,13 @@ internal static class DebugCommandHandler
     ),
     (
       "NPC and Social",
-      ["ShowMailboxCount", "ShowHeartFills", "DisplayCalendarAndBillboard", "ShowRaccoonRequests"]
+      [
+        "ShowMailboxCount",
+        "ShowHeartFills",
+        "DisplayCalendarAndBillboard",
+        "ShowRaccoonRequests",
+        "ShowRaccoonRequestIcon",
+      ]
     ),
     ("Icon Order", ["IconOrder"]),
   ];

@@ -208,6 +208,7 @@ internal class ModOptionsPageHandler : IDisposable
       helper
     );
     var showRaccoonRequestButton = new ShowRaccoonRequestButton(helper);
+    var showRaccoonRequestIcon = new ShowRaccoonRequestIcon(helper);
     var showScarecrowAndSprinklerRange = new ShowItemEffectRanges(helper);
     var experienceBar = new ExperienceBar(helper);
     var showItemHoverInformation = new ShowItemHoverInformation(helper);
@@ -244,6 +245,7 @@ internal class ModOptionsPageHandler : IDisposable
       showWhenAnimalNeedsPet,
       showCalendarAndBillboardOnGameMenuButton,
       showRaccoonRequestButton,
+      showRaccoonRequestIcon,
       showScarecrowAndSprinklerRange,
       showItemHoverInformation,
       shopHarvestPrices,
@@ -1211,6 +1213,15 @@ internal class ModOptionsPageHandler : IDisposable
         Set(v => config.ShowRaccoonRequests = v)
       )
     );
+    _currentTarget.Add(
+      new ModOptionsCheckbox(
+        _helper.SafeGetString(nameof(config.ShowRaccoonRequestIcon)),
+        whichOption++,
+        showRaccoonRequestIcon.ToggleOption,
+        () => config.ShowRaccoonRequestIcon,
+        Set(v => config.ShowRaccoonRequestIcon = v)
+      )
+    );
 
     // --- Icon Order (always visible) ---
     _currentTarget = _bottomElements;
@@ -1231,6 +1242,7 @@ internal class ModOptionsPageHandler : IDisposable
         "SeasonalBerry" => I18n.IconOrder_SeasonalBerry(),
         "TravelingMerchant" => I18n.IconOrder_TravelingMerchant(),
         "Bookseller" => I18n.IconOrder_Bookseller(),
+        "RaccoonRequest" => I18n.IconOrder_RaccoonRequest(),
         "CustomIcons" => I18n.IconOrder_CustomIcons(),
         _ => key,
       };

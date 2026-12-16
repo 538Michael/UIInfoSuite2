@@ -776,6 +776,11 @@ public partial class ModEntry
       () => ModConfig.ShowRaccoonRequests,
       v => ModConfig.ShowRaccoonRequests = v
     );
+    AddBool(
+      nameof(ModConfig.ShowRaccoonRequestIcon),
+      () => ModConfig.ShowRaccoonRequestIcon,
+      v => ModConfig.ShowRaccoonRequestIcon = v
+    );
 
     // =====================
     // Icon Order page
@@ -803,6 +808,7 @@ public partial class ModEntry
             "SeasonalBerry" => I18n.IconOrder_SeasonalBerry(),
             "TravelingMerchant" => I18n.IconOrder_TravelingMerchant(),
             "Bookseller" => I18n.IconOrder_Bookseller(),
+            "RaccoonRequest" => I18n.IconOrder_RaccoonRequest(),
             "CustomIcons" => I18n.IconOrder_CustomIcons(),
             _ => capturedKey,
           },
