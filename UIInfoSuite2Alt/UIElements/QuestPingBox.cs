@@ -14,6 +14,9 @@ internal static class QuestPingBox
 {
   private const int PingDurationMs = 3000;
 
+  // Width in px of the vanilla frame's text area, used to decide how far to stretch it
+  private const int TextRoomPx = 72;
+
   // Set when a game update renames the private fields, so we log once instead of every ping
   private static bool _broken;
 
@@ -87,10 +90,39 @@ internal static class QuestPingBox
     Vector2 pos = box.position + new Vector2(27f, 76f) * 4f;
     pos.Y = Math.Max(pos.Y, IconHandler.Handler.IconsBottomY + 8);
 
+    // Vanilla's frame only fits short counts ("3/5"); stretch the tab for longer ones ("100/150")
+    float textWidth = _text == null ? 0f : Game1.smallFont.MeasureString(_text).X;
+    int extra = (int)Math.Ceiling(Math.Max(0f, textWidth - TextRoomPx) / 4f) * 4;
+
+    // The frame is 39 source px wide: left 28 | stretchable column 28 | right 11 (shares col 28)
     b.Draw(
       Game1.mouseCursors_1_6,
       pos,
-      new Rectangle(257, 228, 39, 18),
+      new Rectangle(257, 228, 28, 18),
+      Color.White,
+      0f,
+      Vector2.Zero,
+      4f,
+      SpriteEffects.None,
+      0.9f
+    );
+    if (extra > 0)
+    {
+      b.Draw(
+        Game1.mouseCursors_1_6,
+        new Rectangle((int)pos.X + 28 * 4, (int)pos.Y, extra, 18 * 4),
+        new Rectangle(257 + 28, 228, 1, 18),
+        Color.White,
+        0f,
+        Vector2.Zero,
+        SpriteEffects.None,
+        0.9f
+      );
+    }
+    b.Draw(
+      Game1.mouseCursors_1_6,
+      pos + new Vector2(28 * 4 + extra, 0f),
+      new Rectangle(257 + 28, 228, 11, 18),
       Color.White,
       0f,
       Vector2.Zero,
@@ -115,7 +147,9 @@ internal static class QuestPingBox
         b,
         _text,
         Game1.smallFont,
-        pos + new Vector2(27f, 9.5f) * 4f - Game1.smallFont.MeasureString(_text) * 0.5f,
+        pos
+          + new Vector2(27f * 4f + extra / 2f, 9.5f * 4f)
+          - Game1.smallFont.MeasureString(_text) * 0.5f,
         Game1.textColor
       );
     }
